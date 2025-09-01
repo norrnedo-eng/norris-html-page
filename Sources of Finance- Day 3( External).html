@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 3: External Sources of Finance</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .lesson {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            border-left: 4px solid #e74c3c;
+            padding-left: 20px;
+        }
+        
+        .section-header {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .quiz {
+            background: #e8f5e8;
+            border: 2px solid #27ae60;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .quiz h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+        
+        .question {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .options {
+            margin: 10px 0;
+        }
+        
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        
+        .options label:hover {
+            background: #f0f0f0;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .diagram {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+        }
+        
+        .flowchart {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .flow-item {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 120px;
+            position: relative;
+        }
+        
+        .flow-item::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #e74c3c;
+        }
+        
+        .flow-item:last-child::after {
+            display: none;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .key-points {
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .key-points h4 {
+            margin-top: 0;
+        }
+        
+        ul li {
+            margin: 8px 0;
+        }
+        
+        .activity-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .timer {
+            display: inline-block;
+            background: #ff4757;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        
+        .btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .flowchart {
+                flex-direction: column;
+            }
+            
+            .flow-item::after {
+                content: '↓';
+                right: 50%;
+                bottom: -20px;
+                top: auto;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 Sources of Finance - Day 3</h1>
+            <p>External Sources of Finance | Grade 12 Business Management</p>
+        </div>
+        
+        <div class="lesson">
+            <h2 style="color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 10px;">Day 3: External Sources of Finance</h2>
+            
+            <!-- KNOWLEDGE ACTIVATION -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">🧠</div>
+                    <h3>Knowledge Activation (7 mins)</h3>
+                </div>
+                
+                <div class="content">
+                    <div class="activity-box">
+                        <h4>📚 Next Steps:</h4>
+                        <p><strong>Homework:</strong> Research one real company and identify 3 different sources of finance they have used. Be ready to present next class!</p>
+                        <p><strong>Assessment Preview:</strong> Your end-of-unit test will include case studies requiring you to recommend appropriate finance sources with justifications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkQuiz() {
+            const answers = {
+                'q1': 'b',
+                'q2': 'b',
+                'q3': 'b',
+                'q4': 'c'
+            };
+            
+            const explanations = {
+                'q1': 'B is correct. Bank overdrafts are the most flexible external source for daily varying finance needs.',
+                'q2': 'B is correct. With hire purchase, the business eventually owns the asset; with leasing, ownership remains with the lessor.',
+                'q3': 'B is correct. With debt finance, owners retain full control as no shares are sold to external parties.',
+                'q4': 'C is correct. Business angels typically invest in small startup businesses, providing both capital and expertise.'
+            };
+            
+            let score = 0;
+            let results = '';
+            
+            for (const [question, correctAnswer] of Object.entries(answers)) {
+                const userAnswer = document.querySelector(`input[name="${question}"]:checked`)?.value;
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    results += `<p style="color: green;">✅ ${question.toUpperCase()}: Correct! ${explanations[question]}</p>`;
+                } else {
+                    results += `<p style="color: red;">❌ ${question.toUpperCase()}: Incorrect. ${explanations[question]}</p>`;
+                }
+            }
+            
+            const totalQuestions = Object.keys(answers).length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            
+            let performanceMessage = '';
+            if (percentage >= 80) {
+                performanceMessage = '<p style="color: green; font-weight: bold;">🌟 Excellent understanding! You\'re mastering this topic.</p>';
+            } else if (percentage >= 60) {
+                performanceMessage = '<p style="color: orange; font-weight: bold;">👍 Good progress! Review the incorrect answers to strengthen your understanding.</p>';
+            } else {
+                performanceMessage = '<p style="color: red; font-weight: bold;">📚 Keep studying! Review the lesson content and try again.</p>';
+            }
+            
+            document.getElementById('quiz-results').innerHTML = `
+                <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <h5>Quiz Results: ${score}/${totalQuestions} (${percentage}%)</h5>
+                    ${performanceMessage}
+                    ${results}
+                </div>
+            `;
+            document.getElementById('quiz-results').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+                        <h4>🔗 Connect & Build: <span class="timer">4 mins</span></h4>
+                        <p>Yesterday we learned about internal sources. Today's challenge:</p>
+                        <div class="highlight-box">
+                            <p style="font-size: 1.2em; text-align: center;">
+                                "What if your business needs MORE money than it can generate internally? Where else can it come from?"
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="image-container">
+                        <div class="diagram">
+                            <h4>🌍 External Finance Overview</h4>
+                            <div class="flowchart">
+                                <div class="flow-item">Short-term (< 1 year)</div>
+                                <div class="flow-item">Medium-term (1-5 years)</div>
+                                <div class="flow-item">Long-term (> 5 years)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SKILLS DEVELOPMENT -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">⚡</div>
+                    <h3>Skills Development (30 mins)</h3>
+                </div>
+                
+                <div class="content">
+                    <!-- Short-term External Finance -->
+                    <div class="key-points" style="background: #ffeaa7; border-left: 5px solid #fdcb6e;">
+                        <h4>⚡ Short-term External Finance (< 1 year)</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                            <div style="background: white; padding: 15px; border-radius: 8px;">
+                                <h5>🏦 Bank Overdraft</h5>
+                                <p><strong>What:</strong> Borrow up to agreed limit</p>
+                                <p><strong>When:</strong> Variable daily needs</p>
+                                <p><strong>Pros:</strong> Immediate cash, flexible</p>
+                                <p><strong>Cons:</strong> High interest, can be called in</p>
+                            </div>
+                            <div style="background: white; padding: 15px; border-radius: 8px;">
+                                <h5>📋 Trade Credit</h5>
+                                <p><strong>What:</strong> Delay paying suppliers</p>
+                                <p><strong>When:</strong> Normal business operations</p>
+                                <p><strong>Pros:</strong> No interest if on time</p>
+                                <p><strong>Cons:</strong> May lose discounts</p>
+                            </div>
+                            <div style="background: white; padding: 15px; border-radius: 8px;">
+                                <h5>💸 Debt Factoring</h5>
+                                <p><strong>What:</strong> Sell debts to factor for immediate cash</p>
+                                <p><strong>When:</strong> Need quick liquidity</p>
+                                <p><strong>Pros:</strong> Immediate cash</p>
+                                <p><strong>Cons:</strong> Don't get full debt value</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Medium-term External Finance -->
+                    <div class="key-points" style="background: #dda0dd; border-left: 5px solid #9b59b6;">
+                        <h4>⚙️ Medium-term External Finance (1-5 years)</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                            <div style="background: white; padding: 15px; border-radius: 8px;">
+                                <h5>🚗 Hire Purchase</h5>
+                                <p><strong>What:</strong> Buy asset with fixed payments over time</p>
+                                <p><strong>When:</strong> Need equipment but not immediate cash payment</p>
+                                <p><strong>Pros:</strong> Own asset eventually</p>
+                                <p><strong>Cons:</strong> More expensive than cash purchase</p>
+                            </div>
+                            <div style="background: white; padding: 15px; border-radius: 8px;">
+                                <h5>📄 Leasing</h5>
+                                <p><strong>What:</strong> Use asset, pay rental, don't own</p>
+                                <p><strong>When:</strong> Need asset use, not ownership</p>
+                                <p><strong>Pros:</strong> Lower initial cost, maintenance included</p>
+                                <p><strong>Cons:</strong> Never own asset</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Long-term External Finance -->
+                    <div class="key-points" style="background: #a8e6cf; border-left: 5px solid #00b894;">
+                        <h4>🏗️ Long-term External Finance (> 5 years)</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                            <div style="background: white; padding: 15px; border-radius: 8px;">
+                                <h5>💰 Share Capital (Equity)</h5>
+                                <p><strong>What:</strong> Sell ownership shares</p>
+                                <p><strong>Pros:</strong> Permanent capital, no repayment</p>
+                                <p><strong>Cons:</strong> Loss of control, share profits</p>
+                            </div>
+                            <div style="background: white; padding: 15px; border-radius: 8px;">
+                                <h5>📜 Debentures/Bonds</h5>
+                                <p><strong>What:</strong> Issue loan certificates</p>
+                                <p><strong>Pros:</strong> Keep control, tax-deductible interest</p>
+                                <p><strong>Cons:</strong> Must repay, fixed interest</p>
+                            </div>
+                            <div style="background: white; padding: 15px; border-radius: 8px;">
+                                <h5>🏦 Long-term Bank Loans</h5>
+                                <p><strong>What:</strong> Borrow for 5+ years</p>
+                                <p><strong>Pros:</strong> Large amounts, keep control</p>
+                                <p><strong>Cons:</strong> Interest payments, need security</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4>🌟 Special External Sources</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                                <h5>💼 Business Angels</h5>
+                                <p>Wealthy individuals investing their own money in startups</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                                <h5>🚀 Venture Capital</h5>
+                                <p>Institutional investors for high-risk, high-reward businesses</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                                <h5>🎁 Government Grants</h5>
+                                <p>Free money for specific purposes (location, jobs, innovation)</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                                <h5>🤝 Microfinance</h5>
+                                <p>Small loans for entrepreneurs without traditional bank access</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-box">
+                        <h4>🎯 Case Study Analysis: Choosing the Right Finance <span class="timer">10 mins</span></h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div style="background: white; padding: 20px; border-radius: 10px; border: 3px solid #3498db;">
+                                <h5>Case A: TechStart Inc.</h5>
+                                <p><strong>Situation:</strong> New AI company needs $2 million for R&D over 3 years. High risk but huge potential.</p>
+                                <p><strong>Current status:</strong> No assets, no revenue yet, but revolutionary technology.</p>
+                                <p><strong>Your recommendation:</strong> Which external finance source and why?</p>
+                            </div>
+                            <div style="background: white; padding: 20px; border-radius: 10px; border: 3px solid #e74c3c;">
+                                <h5>Case B: Green Grocers Ltd.</h5>
+                                <p><strong>Situation:</strong> Established chain needs new delivery trucks costing $500,000. Profitable with steady cash flow.</p>
+                                <p><strong>Current status:</strong> Good credit rating, valuable assets.</p>
+                                <p><strong>Your recommendation:</strong> Which external finance source and why?</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz">
+                        <h4>📝 Comprehensive Understanding Quiz</h4>
+                        <div class="question">
+                            <p><strong>1. Which external source is most suitable for a business needing flexible daily finance?</strong></p>
+                            <div class="options">
+                                <label><input type="radio" name="q1" value="a"> A) Debentures</label>
+                                <label><input type="radio" name="q1" value="b"> B) Bank overdraft</label>
+                                <label><input type="radio" name="q1" value="c"> C) Venture capital</label>
+                                <label><input type="radio" name="q1" value="d"> D) Hire purchase</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>2. The main difference between hire purchase and leasing is:</strong></p>
+                            <div class="options">
+                                <label><input type="radio" name="q2" value="a"> A) Leasing is more expensive</label>
+                                <label><input type="radio" name="q2" value="b"> B) Hire purchase leads to ownership</label>
+                                <label><input type="radio" name="q2" value="c"> C) Leasing requires immediate payment</label>
+                                <label><input type="radio" name="q2" value="d"> D) There is no difference</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>3. Which is an advantage of debt finance over equity finance?</strong></p>
+                            <div class="options">
+                                <label><input type="radio" name="q3" value="a"> A) No repayment required</label>
+                                <label><input type="radio" name="q3" value="b"> B) Owners retain full control</label>
+                                <label><input type="radio" name="q3" value="c"> C) No interest payments</label>
+                                <label><input type="radio" name="q3" value="d"> D) Permanent capital</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>4. Business angels are most likely to invest in:</strong></p>
+                            <div class="options">
+                                <label><input type="radio" name="q4" value="a"> A) Large established corporations</label>
+                                <label><input type="radio" name="q4" value="b"> B) Government projects</label>
+                                <label><input type="radio" name="q4" value="c"> C) Small startup businesses</label>
+                                <label><input type="radio" name="q4" value="d"> D) Bank savings accounts</label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn" onclick="checkQuiz()">Check Answers</button>
+                        <div id="quiz-results" class="hidden"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- UNDERSTANDING -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">💡</div>
+                    <h3>Understanding & Application (6 mins)</h3>
+                </div>
+                
+                <div class="content">
+                    <div class="key-points" style="background: #fff3cd; border: 1px solid #ffeaa7;">
+                        <h4>🎯 Mastery Check - External Finance:</h4>
+                        <ul>
+                            <li><strong>Short-term:</strong> Overdrafts, trade credit, debt factoring for immediate needs</li>
+                            <li><strong>Medium-term:</strong> Hire purchase and leasing for equipment acquisition</li>
+                            <li><strong>Long-term:</strong> Shares, debentures, bank loans for major expansion</li>
+                            <li><strong>Special sources:</strong> Angels, venture capital, grants for specific situations</li>
+                            <li><strong>Key principle:</strong> Match the source to the need and time period</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="activity-box">
+                        <h4>🧩 Synthesis Challenge: <span class="timer">4 mins</span></h4>
+                        <p><strong>Scenario:</strong> A profitable family restaurant wants to open 3 new locations over the next 2 years. They need $800,000 total.</p>
+                        <p><strong>Challenge:</strong> Design a financing mix using both internal AND external sources. Justify your choices.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FINAL CLOSURE -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">🏁</div>
+                    <h3>Unit Closure & Assessment Prep (2 mins)</h3>
+                </div>
+                
+                <div class="content">
+                    <div class="highlight-box">
+                        <h4>🎉 Unit Achievement Summary</h4>
+                        <p><strong>You now understand:</strong></p>
+                        <ul>
+                            <li>Why businesses need finance and for what purposes</li>
+                            <li>The difference between capital and revenue expenditure</li>
+                            <li>Internal sources: advantages, limitations, and applications</li>
+                            <li>External sources: short, medium, and long-term options</li>
+                            <li>How to match financing sources to business needs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="activity-box">
